@@ -1,0 +1,107 @@
+<dialog id="tools" aria-labelledby="tools-title">
+  <div class="drawer">
+    <div class="bar">
+      <h2 id="tools-title">Prayer tools</h2>
+      <button id="close" aria-label="Close">×</button>
+    </div>
+    <div id="tool-tabs" aria-label="Choose a prayer tool"></div>
+    <section id="links">
+      <button data-go="0">Countdown</button>
+      <button data-go=".45">Prayer timetable</button>
+      <button data-go=".675">Daily verse</button>
+      <button data-go=".89">Qibla</button>
+      <button data-go="1">Hijri calendar</button>
+    </section>
+    <section id="tasbih" hidden>
+      <p lang="ar" dir="rtl">سُبْحَانَ اللَّهِ</p>
+      <button id="tap">
+        <span id="count">0</span><small data-ur="گنتی بڑھائیں">Tap to count</small>
+      </button>
+      <p id="cycles"></p>
+      <div class="actions">
+        <button id="undo" data-ur="ایک کم کریں">Undo</button
+        ><button id="clear" data-ur="دوبارہ شروع کریں">Reset</button>
+      </div>
+    </section>
+    <section id="ramadan" hidden>
+      <p id="fast-day"></p>
+      <h3 id="fast-title"></h3>
+      <div id="fast-clock" dir="ltr"></div>
+      <p id="fast-hours"></p>
+      <p data-ur="سحری فجر پر ختم ہوتی ہے اور افطار مغرب پر ہوتا ہے۔ مقامی اوقات کی تصدیق کریں۔">
+        Sehri ends at Fajr. Iftar begins at Maghrib. Confirm times locally.
+      </p>
+      <label
+        ><input type="checkbox" id="theme" /><span data-ur="رمضان کی سجاوٹ دکھائیں"
+          >Preview Ramadan decorations</span
+        ></label
+      >
+      <p
+        data-ur="رمضان میں قمری تقویم کے مطابق خودکار سجاوٹ۔ رویت ہلال کے مطابق تاریخیں مختلف ہو سکتی ہیں۔"
+      >
+        Lanterns appear automatically in Ramadan. Local moon sightings may vary.
+      </p>
+    </section>
+    <section id="alerts" hidden>
+      <label
+        ><input type="checkbox" id="notify" /><span data-ur="نماز کی یاد دہانی فعال کریں"
+          >Enable prayer reminders</span
+        ></label
+      >
+      <p
+        data-ur="صفحہ کھلا رکھیں۔ براؤزر پس منظر میں آواز یا اطلاعات روک سکتا ہے۔ اجازت نہ ملنے پر یاد دہانی صفحے پر نظر آئے گی۔"
+      >
+        Keep Noor open. Browsers can suspend background tabs or block sound and notifications. If
+        permission is denied, reminders appear here on the page.
+      </p>
+      <p id="alarm-status" role="status"></p>
+      <label for="sound" data-ur="اپنے آلے سے اذان کی ریکارڈنگ منتخب کریں (اختیاری)"
+        >Optional Adhan recording from your device</label
+      >
+      <input type="file" id="sound" accept="audio/*" />
+      <p data-ur="ریکارڈنگ اپ لوڈ نہیں ہو گی۔ دوبارہ صفحہ کھولنے پر اسے پھر منتخب کریں۔">
+        Audio stays on this device. Choose it again after reloading.
+      </p>
+      <audio id="recording" controls hidden></audio>
+      <button id="preview" data-ur="یاد دہانی آزمائیں">Test reminder</button>
+    </section>
+    <section id="mosques" hidden>
+      <p
+        data-ur="شہر کا مرکز یا اپنا موجودہ مقام منتخب کریں۔ تلاش کے لیے اندازاً مقام اوپن اسٹریٹ میپ کی اوور پاس سروس کو بھیجا جاتا ہے۔"
+      >
+        Search near the city centre or your location. This sends approximate coordinates to the
+        OpenStreetMap Overpass service.
+      </p>
+      <div class="actions">
+        <button id="near-city"></button><button id="near-gps" data-ur="میرا مقام">My location</button>
+      </div>
+      <p>
+        <a id="map-link" target="_blank" rel="noreferrer" data-ur="گوگل نقشے پر تلاش کریں ↗"
+          >Search city on Google Maps ↗</a
+        >
+        ·
+        <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer"
+          >© OpenStreetMap contributors</a
+        >
+      </p>
+      <p id="map-status" role="status"></p>
+      <ul id="nearby"></ul>
+    </section>
+    <section id="outlook" hidden>
+      <label
+        ><input type="checkbox" id="weather" /><span data-ur="شہر کا موجودہ موسم دکھائیں"
+          >Use current city weather</span
+        ></label
+      >
+      <p
+        data-ur="منتخب شہر کے مرکز کے مطابق ہر ۱۵ منٹ میں موسم کی معلومات حاصل کی جاتی ہیں۔ بارش، دھند اور بادل آسمان پر ظاہر ہوتے ہیں۔"
+      >
+        Use the selected city centre to check for rain, fog and cloud cover every 15 minutes. The sky
+        reflects these conditions.
+      </p>
+      <p id="weather-status" role="status"></p>
+      <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Weather data by Open-Meteo ↗</a>
+    </section>
+  </div>
+</dialog>
+<button hidden id="toast" role="status" title="Dismiss"></button>

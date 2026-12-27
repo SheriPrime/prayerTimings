@@ -1,0 +1,519 @@
+/* The world stays in a sticky viewport. The document scrolls normally. */
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+button:hover:not(:disabled) {
+  color: var(--gold);
+}
+.today {
+  padding-bottom: 2.2vh;
+}
+.jump,
+.eyebrow {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  letter-spacing: 0.21em;
+  font-size: clamp(10px, 1.22vh, 13px);
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.jump {
+  margin-top: 2.9vh;
+  min-height: 30px;
+}
+.jump svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.3s;
+}
+.jump:hover svg {
+  transform: translateY(3px);
+}
+nav {
+  position: absolute;
+  right: 2.5vw;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+}
+nav:before {
+  content: '';
+  position: absolute;
+  top: 22px;
+  bottom: 22px;
+  left: 50%;
+  width: 1px;
+  background: #ffdf9561;
+}
+nav button {
+  position: relative;
+  width: 40px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+}
+nav button:before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+  background: #172a43;
+  border: 1px solid #fae2aa;
+  box-shadow: 0 0 4px #06142766;
+}
+nav button[aria-current]:before {
+  background: var(--gold);
+  outline: 1px solid #ffe3a4aa;
+  outline-offset: 4px;
+}
+nav span {
+  position: absolute;
+  right: 100%;
+  white-space: nowrap;
+  font-size: 12px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: #07172cde;
+  pointer-events: none;
+  opacity: 0;
+}
+nav button:hover span,
+nav button:focus-visible span {
+  opacity: 1;
+}
+.panel {
+  opacity: 0;
+  position: absolute;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--cream);
+}
+[inert] {
+  pointer-events: none;
+}
+#times {
+  width: min(38%, 510px);
+  right: 9%;
+  top: 54%;
+  transform: translateY(-50%);
+}
+h2 {
+  font:
+    400 clamp(28px, min(6vh, 4.4vw), 72px)/1.18 Bodoni,
+    serif;
+  letter-spacing: -0.04em;
+  margin: 1.1vh 0;
+}
+.eyebrow:before,
+.eyebrow:after {
+  content: '';
+  height: 1px;
+  width: 34px;
+  background: linear-gradient(90deg, transparent, #ffe1a7);
+}
+.eyebrow:after {
+  transform: rotate(180deg);
+}
+.picker {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 1vh 0;
+}
+.picker button:not(#date-label) {
+  font: 300 26px/1 Manrope;
+  flex-shrink: 0;
+  display: grid;
+  place-content: center;
+  padding-bottom: 4px;
+  border: 1px solid #ffdda748;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+}
+#date-label {
+  font-size: clamp(12px, 1.9vh, 17px);
+  color: var(--gold);
+  font-weight: 600;
+}
+#detail {
+  padding: 0;
+  margin: 1.2vh 0 2.5vh;
+  width: 100%;
+  border-bottom: 1px solid var(--line);
+}
+#detail li {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  height: clamp(40px, 6.5vh, 80px);
+  border-top: 1px solid var(--line);
+  font-size: clamp(14px, 2vh, 20px);
+}
+#detail .soon {
+  color: var(--gold);
+}
+#detail svg {
+  height: 1.49em;
+  width: 1.49em;
+}
+#detail time {
+  margin-left: auto;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+#detail small {
+  font-size: 10px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+#detail .sunrise {
+  color: #bfd0de;
+}
+.note {
+  font-size: clamp(11px, 1.38vh, 14px);
+  color: #c4d0df;
+}
+#calendar {
+  width: min(64vw, 740px, 85vh);
+  left: 50%;
+  top: 54%;
+  transform: translate(-50%, -50%);
+}
+#calendar h2 {
+  font-size: clamp(27px, min(5vh, 4.1vw), 64px);
+  margin: 0;
+}
+#range {
+  font-size: clamp(12px, 1.75vh, 18px);
+  letter-spacing: 0.025em;
+  color: #d6deec;
+}
+#grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  width: 100%;
+  margin: 2.6vh 0 2vh;
+}
+.weekday {
+  font-size: clamp(10px, 1.32vh, 14px);
+  padding: 0 0 1vh;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+#grid button {
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: min(7.55vh, 82px);
+  gap: 0.25vh;
+  font-size: clamp(16px, 2.4vh, 24px);
+  font-weight: 600;
+}
+#grid small {
+  font: 500 clamp(10px, 1.33vh, 14px)/1.25 Manrope;
+  color: #adbed5;
+}
+#grid button:hover {
+  background: #122b49;
+}
+#grid button[aria-current] {
+  color: #11233c;
+  background: #ffdf9f;
+  border-radius: 6px;
+}
+#grid button[aria-current] small {
+  color: #4e4436;
+}
+footer {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  margin-top: 3vh;
+  font-size: 13px;
+  color: var(--gold);
+}
+footer button {
+  padding: 7px 0;
+}
+footer .gem {
+  width: 4px;
+  height: 4px;
+}
+@media (max-width: 850px), (max-aspect-ratio: 1/1) {
+  nav {
+    right: 1px;
+    top: 39%;
+  }
+  nav button {
+    height: 36px;
+    width: 31px;
+  }
+  nav button:before {
+    width: 5px;
+    height: 5px;
+  }
+  #times {
+    right: 50%;
+    top: auto;
+    bottom: 2.2%;
+    transform: translateX(50%);
+    width: min(87%, 500px);
+  }
+  #times h2 {
+    margin: 3px 0 0;
+    font-size: clamp(25px, 4.1vh, 42px);
+  }
+  #times .eyebrow {
+    font-size: 10px;
+  }
+  .picker {
+    padding: 0.8vh 0;
+  }
+  .picker button:not(#date-label) {
+    width: 32px;
+    height: 32px;
+    font-size: 23px;
+  }
+  #detail {
+    margin: 0.4vh 0 1.4vh;
+  }
+  #detail li {
+    height: clamp(30px, 5.1vh, 60px);
+    font-size: clamp(13px, 1.85vh, 19px);
+  }
+  #detail svg {
+    width: 1.36em;
+    height: 1.36em;
+  }
+  .note {
+    font-size: clamp(10px, 2.6vw, 13px);
+  }
+  #times .jump {
+    margin-top: 1vh;
+  }
+  #calendar {
+    top: 54%;
+    width: min(92vw, 620px);
+  }
+  #calendar h2 {
+    font-size: clamp(20px, 6.3vw, 38px);
+  }
+  #calendar .note {
+    max-width: 295px;
+  }
+  #grid button {
+    font-size: 17px;
+  }
+  #grid small {
+    font-size: 10px;
+  }
+  #grid {
+    margin-top: 3vh;
+  }
+  .jump {
+    margin-top: 3vh;
+  }
+}
+@media (max-height: 625px) {
+  header {
+    padding: 8px 4%;
+  }
+  .date {
+    display: none;
+  }
+  .logo {
+    font-size: 22px;
+  }
+  .logo svg {
+    width: 26px;
+    height: 26px;
+  }
+  label,
+  #skybutton {
+    height: 31px;
+    font-size: 11px;
+  }
+  .hero {
+    top: 18%;
+  }
+  .readout {
+    font-size: clamp(28px, 9vh, 45px);
+  }
+  .banner {
+    font-size: 10px;
+    margin-bottom: 0.3vh;
+  }
+  #when {
+    padding-top: 0.6vh;
+    font-size: 10px;
+  }
+  .slot {
+    gap: 1px;
+  }
+  .slot svg {
+    height: 5vh;
+  }
+  .slot strong {
+    font-size: 11px;
+  }
+  .slot time {
+    font-size: 14px;
+  }
+  .jump {
+    min-height: 22px;
+    margin-top: 2vh;
+  }
+  #detail li {
+    height: 6vh;
+    font-size: 13px;
+  }
+  #detail {
+    margin: 0 0 6px;
+  }
+  #times h2 {
+    font-size: 24px;
+    margin: 0;
+  }
+  #times .note {
+    font-size: 9px;
+  }
+  #times .eyebrow {
+    display: none;
+  }
+  #grid {
+    margin: 1vh 0;
+  }
+  #grid button {
+    height: 8vh;
+    font-size: 13px;
+    line-height: 1.15;
+  }
+  #grid small {
+    font-size: 9px;
+  }
+  #calendar h2 {
+    font-size: 22px;
+  }
+  #calendar .eyebrow {
+    display: none;
+  }
+  #calendar .note {
+    font-size: 10px;
+  }
+  footer {
+    margin-top: 1vh;
+    font-size: 12px;
+  }
+}
+@media (max-height: 500px) {
+  .slot svg,
+  #when,
+  .date,
+  #calendar .note,
+  #times .note,
+  #detail svg {
+    display: none;
+  }
+  .slot time small {
+    display: inline;
+  }
+  .today {
+    padding-bottom: 1vh;
+  }
+  #times {
+    left: auto;
+    right: 7%;
+    width: 42%;
+    top: 55%;
+    bottom: auto;
+    transform: translateY(-50%);
+  }
+  #times .jump {
+    margin: 0;
+  }
+  #times h2 {
+    font-size: 19px;
+  }
+  #calendar {
+    width: 65vw;
+    top: 55%;
+  }
+  #calendar .picker {
+    padding: 0;
+  }
+  #grid button {
+    height: 8.1vh;
+  }
+  #calendar h2 {
+    font-size: 18px;
+  }
+  #calendar #range {
+    font-size: 10px;
+  }
+  footer {
+    margin-top: 0;
+  }
+  footer button {
+    padding: 3px;
+  }
+  .picker button:not(#date-label) {
+    height: 26px;
+    width: 26px;
+    font-size: 18px;
+  }
+  #date-label {
+    font-size: 11px;
+  }
+  .hero {
+    top: 19%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+@media (max-width: 380px), (max-height: 500px) {
+  #date-label {
+    font-size: 11px;
+  }
+}
+@media (max-width: 350px) {
+  .logo {
+    font-size: 20px;
+    gap: 4px;
+  }
+  .options {
+    gap: 3px;
+  }
+  #place {
+    max-width: 112px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}

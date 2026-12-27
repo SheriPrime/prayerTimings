@@ -2,6 +2,12 @@
 
 A simple C# app to fetch **Namaz / Prayer Times** for a given location using APIs.
 
+## Web version
+
+[Noor](web/README.md) is a separate English and Urdu website for prayer times in Pakistan. It defaults to Islamabad and uses local calculations. Its method and times can differ from the console app.
+
+With Node.js 22 or later, run `cd web`, `npm ci` and `npm run build`, then open `web/index.html` from the repository root.
+
 ## ⚙️ Features
 
 * Detects user location (via IP geolocation or manual lat/long)
